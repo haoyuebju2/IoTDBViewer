@@ -1,0 +1,81 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="IoTDB Viewer" Width="1140" Height="720" MinWidth="890" MinHeight="570" WindowStartupLocation="CenterScreen" Background="#F5F5FB" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" Foreground="#242437" UseLayoutRounding="True">
+<Window.Resources>
+ <SolidColorBrush x:Key="Accent" Color="#5851AE"/>
+ <SolidColorBrush x:Key="Tonal" Color="#ECEAFA"/>
+ <Style TargetType="Window">
+  <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/><Setter Property="FontSize" Value="14"/>
+  <Setter Property="Background" Value="#F5F5FB"/><Setter Property="Foreground" Value="#242437"/>
+  <Setter Property="UseLayoutRounding" Value="True"/>
+ </Style>
+ <Style TargetType="Button">
+  <Setter Property="Background" Value="{StaticResource Tonal}"/><Setter Property="Foreground" Value="#413B75"/>
+  <Setter Property="Padding" Value="12,6"/><Setter Property="Cursor" Value="Hand"/>
+  <Setter Property="HorizontalContentAlignment" Value="Center"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+   <Grid><Border Background="{TemplateBinding Background}" CornerRadius="8"/>
+    <Border x:Name="state" CornerRadius="8" Background="Transparent"/>
+    <Border x:Name="focus" CornerRadius="8" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="Transparent">
+     <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" RecognizesAccessKey="True"/>
+    </Border>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="state" Property="Background" Value="#125951AE"/></Trigger>
+    <Trigger Property="IsPressed" Value="True"><Setter TargetName="state" Property="Background" Value="#285951AE"/></Trigger>
+    <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="focus" Property="BorderBrush" Value="#6962B5"/></Trigger>
+    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".44"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TabItem">
+  <Setter Property="Padding" Value="12,7"/><Setter Property="Foreground" Value="#615F73"/>
+  <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TabItem">
+   <Grid><Border x:Name="surface" Background="Transparent" CornerRadius="8,8,0,0"/>
+    <ContentPresenter ContentSource="Header" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
+    <Border x:Name="indicator" VerticalAlignment="Bottom" Height="3" Margin="8,0" CornerRadius="2" Background="Transparent"/>
+   </Grid>
+   <ControlTemplate.Triggers>
+    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="surface" Property="Background" Value="#F0EEF8"/></Trigger>
+    <Trigger Property="IsSelected" Value="True"><Setter Property="Foreground" Value="#463E93"/><Setter TargetName="surface" Property="Background" Value="#EBE8FA"/><Setter TargetName="indicator" Property="Background" Value="{StaticResource Accent}"/></Trigger>
+   </ControlTemplate.Triggers>
+  </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ <Style TargetType="TabControl"><Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="Padding" Value="0"/></Style>
+ <Style TargetType="DataGrid"><Setter Property="Background" Value="White"/><Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalGridLinesBrush" Value="#EEEDF4"/><Setter Property="AlternatingRowBackground" Value="#FAF9FD"/><Setter Property="RowHeight" Value="30"/></Style>
+ <Style TargetType="TextBox"><Setter Property="Padding" Value="7,4"/><Setter Property="BorderBrush" Value="#CBC8DA"/><Setter Property="SelectionBrush" Value="#8C82DA"/></Style>
+ <Style TargetType="ListBox"><Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/></Style>
+ <Style TargetType="ListBoxItem"><Setter Property="Padding" Value="7,5"/><Setter Property="Margin" Value="0,1"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="box" Padding="{TemplateBinding Padding}" CornerRadius="5" Background="Transparent"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="Background" Value="#F0EFF8"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="box" Property="Background" Value="#E8E5FA"/><Setter Property="Foreground" Value="#433A8C"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+ <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#F0EFF8"/><Setter Property="Foreground" Value="#585468"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="10,6"/></Style>
+ <Style TargetType="DataGridCell"><Setter Property="Padding" Value="12,5"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="DataGridCell"><Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border></ControlTemplate></Setter.Value></Setter></Style>
+</Window.Resources>
+<Grid Background="#F5F5FB"><Grid.ColumnDefinitions><ColumnDefinition Width="162"/><ColumnDefinition/></Grid.ColumnDefinitions>
+<Border Background="#FFFFFF" BorderBrush="#E3E0EF" BorderThickness="0,0,1,0" Padding="8,10,8,8"><DockPanel>
+ <StackPanel DockPanel.Dock="Top"><StackPanel Orientation="Horizontal" Margin="2,0,0,10"><Image Name="BrandMark" Width="28" Height="28" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="IoTDB Viewer" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center" Margin="9,0,0,0"/></StackPanel>
+ <DockPanel Margin="6,0,0,7"><Button Name="Manage" DockPanel.Dock="Right" Content="管理" Padding="8,4" Background="#F0F4F5"/><TextBlock Text="我的连接" Foreground="#667985" VerticalAlignment="Center"/></DockPanel></StackPanel>
+ <Button Name="Local" DockPanel.Dock="Bottom" Background="Transparent" Foreground="#444154" HorizontalContentAlignment="Left" Padding="10,6"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;" Foreground="#645C9A" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Text="打开本地文件"/></StackPanel></Button>
+ <Button Name="Jobs" DockPanel.Dock="Bottom" Margin="0,0,0,4" Background="Transparent" Foreground="#444154" HorizontalContentAlignment="Left" Padding="10,6"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE9F5;" Foreground="#645C9A" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Text="导出任务"/></StackPanel></Button>
+ <Button Name="ContractExport" DockPanel.Dock="Bottom" Margin="0,0,0,4" Background="Transparent" Foreground="#444154" HorizontalContentAlignment="Left" Padding="10,6"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE896;" Foreground="#645C9A" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Text="行情批量导出…"/></StackPanel></Button>
+ <Button Name="Sql" DockPanel.Dock="Bottom" Margin="0,0,0,4" Background="Transparent" Foreground="#444154" HorizontalContentAlignment="Left" Padding="10,6"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE756;" Foreground="#645C9A" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Text="SQL 工作区"/></StackPanel></Button>
+ <Button Name="Library" DockPanel.Dock="Bottom" Margin="0,0,0,4" Background="Transparent" Foreground="#444154" HorizontalContentAlignment="Left" Padding="10,6"><StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8A5;" Foreground="#645C9A" VerticalAlignment="Center" Margin="0,0,10,0"/><TextBlock Text="字段模板"/></StackPanel></Button>
+ <ListBox Name="Profiles"><ListBox.ItemTemplate><DataTemplate><DockPanel ToolTip="{Binding StateText}"><Ellipse Width="8" Height="8" Margin="1,0,6,0" VerticalAlignment="Center"><Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="#A8AFB5"/><Style.Triggers><DataTrigger Binding="{Binding Connected}" Value="True"><Setter Property="Fill" Value="#138A50"/></DataTrigger><DataTrigger Binding="{Binding Connecting}" Value="True"><Setter Property="Fill" Value="#DB981A"/></DataTrigger></Style.Triggers></Style></Ellipse.Style></Ellipse><StackPanel><TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding StatusLine}" FontSize="12" Foreground="#617782" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/></StackPanel></DockPanel></DataTemplate></ListBox.ItemTemplate></ListBox>
+</DockPanel></Border>
+<Grid Grid.Column="1" Margin="28,24"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <Border Grid.Row="1" Background="#EDECF6" Padding="10,4" CornerRadius="7" Margin="0,0,0,5"><TextBlock Name="Hint" TextWrapping="Wrap" Foreground="#575367"/></Border>
+ <Grid Grid.Row="2"><Grid.ColumnDefinitions><ColumnDefinition Name="CatalogWidth" Width="154"/><ColumnDefinition MinWidth="260"/></Grid.ColumnDefinitions>
+ <Border Name="Catalog" Background="White" BorderBrush="#E4E1EF" BorderThickness="1" CornerRadius="12" Padding="8" Margin="0,0,6,0"><DockPanel><StackPanel DockPanel.Dock="Top"><TextBlock Text="数据库" FontWeight="SemiBold" Margin="2,2,0,10"/><ComboBox Name="Databases" MinHeight="30"/><TextBlock Name="ObjectsLabel" Text="设备" FontWeight="SemiBold" Margin="2,8,0,3"/></StackPanel><TreeView Name="Objects" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Auto" VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling"><TreeView.ItemTemplate><HierarchicalDataTemplate ItemsSource="{Binding Children}"><TextBlock Text="{Binding Name}" ToolTip="{Binding Path}" Margin="0,2"/></HierarchicalDataTemplate></TreeView.ItemTemplate></TreeView></DockPanel></Border>
+ <GridSplitter Name="CatalogSplitter" Grid.Column="0" Width="6" Cursor="SizeWE" KeyboardIncrement="10" HorizontalAlignment="Right" VerticalAlignment="Stretch" Background="#E6E4EE" ResizeDirection="Columns" ResizeBehavior="CurrentAndNext" ShowsPreview="False" ToolTip="拖动调整设备栏宽度"/>
+ <Border Grid.Column="1" Background="White" BorderBrush="#E4E1EF" BorderThickness="1" CornerRadius="12" Padding="9"><DockPanel><DockPanel DockPanel.Dock="Top" Margin="0,0,0,4"><Button Name="ExportRows" DockPanel.Dock="Right" Content="导出当前表格" Padding="8,4" Margin="0,0,4,0" Visibility="Collapsed"/><Button Name="Folder" DockPanel.Dock="Right" Content="文件位置" Padding="9,4" Visibility="Collapsed"/><Button Name="Fields" DockPanel.Dock="Right" Content="显示字段" Padding="9,4" Margin="0,0,5,0" Visibility="Collapsed"/><TextBlock Name="TableTitle" Text="数据预览" FontWeight="SemiBold" FontSize="16" TextTrimming="CharacterEllipsis"/></DockPanel>
+ <WrapPanel Name="SchemaActions" DockPanel.Dock="Top" Margin="0,0,0,5">
+ <Button Name="Properties" Content="数据库属性" Padding="11,5" Margin="0,0,5,0"/>
+ <Button Name="DatabaseSchema" Content="全库结构" Padding="11,5" Margin="0,0,5,0"/>
+ <Button Name="ObjectSchema" Content="对象结构" Padding="11,5" Margin="0,0,5,0"/>
+ <Button Name="PreviewRows" Content="数据预览" Padding="11,5"/>
+ </WrapPanel>
+ <DockPanel Name="FilterBar" DockPanel.Dock="Top" Margin="0,0,0,5">
+ <Button Name="ApplyFilter" Background="{StaticResource Accent}" Foreground="White" DockPanel.Dock="Right" Content="应用筛选" Padding="11,5" Margin="6,0,0,0"/>
+ <TextBox Name="Predicate" Padding="8,5" BorderBrush="#C4D3D7" MaxLength="2048" ToolTip="例：volume &gt; 0 AND time &gt;= '2026-12-01 09:00:00'。按 Enter 应用，清空后可查看全部。"/>
+ </DockPanel>
+ <Grid><DataGrid Name="Data" Visibility="Collapsed" IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False" CanUserSortColumns="False" RowHeight="33" HeadersVisibility="All" Background="White" BorderThickness="0" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EFEDF5" AlternatingRowBackground="#FBFAFD" EnableColumnVirtualization="True"/>
+ <StackPanel Name="Empty" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12"><Border Background="#ECEAFA" CornerRadius="12" Width="54" Height="54"><Path Data="M1,2 L25,2 L25,21 L1,21 Z M1,8 L25,8 M1,14 L25,14 M9,8 L9,21" Stroke="#5851AE" StrokeThickness="1.6" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><TextBlock Name="EmptyText" Text="选择连接，浏览数据" Margin="0,14,0,0" FontSize="16" HorizontalAlignment="Center"/></StackPanel></Grid>
+ </DockPanel></Border></Grid>
+ <DockPanel Grid.Row="3" Margin="0,12,0,0"><StackPanel Orientation="Horizontal" DockPanel.Dock="Right"><Button Name="Prev" Content="上一页" Padding="12,5" Margin="0,0,6,0"/><Button Name="Next" Content="下一页" Padding="12,5"/></StackPanel><TextBlock Name="Status" VerticalAlignment="Center" Foreground="#617782"/></DockPanel>
+</Grid></Grid></Window>

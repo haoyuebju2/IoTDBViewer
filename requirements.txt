@@ -1,0 +1,4 @@
+apache-iotdb==2.0.12
+pandas==3.1.2
+xlsxwriter==3.3.5
+pyarrow==26.0.1
