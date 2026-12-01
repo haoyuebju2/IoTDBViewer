@@ -321,7 +321,7 @@ public class Studio {
         var request=new {host=c.Host,port=c.Port,user=c.User,password=secret,model=c.Model,op=op,database=db, @object=obj,filter=predicate};
         string python=Path.Combine(Home,@"runtime\python.exe");
         if(!File.Exists(python))python=Path.Combine(Home,@".venv\Scripts\python.exe");
-        var start=new ProcessStartInfo(python,"-I -B \""+Path.Combine(Home,"rpc_reader.py")+"\""){
+        var start=new ProcessStartInfo(python,"-I -B \""+Path.Combine(Home,"workers","rpc_reader.py")+"\""){
             UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8
         };
         if(worker==null || worker.HasExited){

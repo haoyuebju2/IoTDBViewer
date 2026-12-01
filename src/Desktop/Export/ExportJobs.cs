@@ -36,7 +36,7 @@ internal static class ExportJobs {
         string home=AppDomain.CurrentDomain.BaseDirectory;
         string python=Path.Combine(home,@"runtime\python.exe");
         if(!File.Exists(python))python=Path.Combine(home,@".venv\Scripts\python.exe");
-        return new ProcessStartInfo(python,"-I -B \""+Path.Combine(home,script)+"\""){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8};
+        return new ProcessStartInfo(python,"-I -B \""+Path.Combine(home,"workers",script)+"\""){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardOutputEncoding=Encoding.UTF8};
     }
     static JavaScriptSerializer Json(){return new JavaScriptSerializer{MaxJsonLength=int.MaxValue};}
     static void Send(Process p,Dictionary<string,object> req){
